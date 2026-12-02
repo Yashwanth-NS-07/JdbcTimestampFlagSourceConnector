@@ -149,6 +149,8 @@ public class JdbcFlagSourceConnectorConfig extends JdbcSourceConnectorConfig {
                 "catalog.pattern", // adding because of dependency for dialect
                 "schema.pattern", // adding because of dependency for dialect
                 "table.types", // adding because of dependency for dialect
+                "date.calendar.system", // adding because of dependency for dialect
+                "query.masked", // adding because of dependency for dialect
                 "timestamp.granularity",
                 "numeric.precision.mapping",
                 "numeric.mapping",

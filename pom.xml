@@ -65,7 +65,7 @@
     <maven-surefire-plugin.version>3.0.0-M7</maven-surefire-plugin.version>
     <maven-failsafe-plugin.version>3.0.0-M7</maven-failsafe-plugin.version>
     <dependency.check.skip>true</dependency.check.skip>
-    <kafka.connect.jdbc.version>10.8.2</kafka.connect.jdbc.version>
+    <kafka.connect.jdbc.version>10.9.10</kafka.connect.jdbc.version>
   </properties>
 
   <dependencies>

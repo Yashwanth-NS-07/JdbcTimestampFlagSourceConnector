@@ -80,6 +80,7 @@ public class JdbcFlagBufferedRecords {
                     JdbcSinkConfig.PrimaryKeyMode.RECORD_VALUE,
                     keyFields,
                     fields,
+                    null, // passing null because in our case value schema type is always struct
                     new SchemaPair(
                             record.keySchema(),
                             record.valueSchema()

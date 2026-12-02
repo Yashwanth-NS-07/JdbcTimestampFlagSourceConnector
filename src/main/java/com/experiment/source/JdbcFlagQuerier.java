@@ -32,10 +32,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.TimeZone;
 
 public class JdbcFlagQuerier {
 
@@ -52,7 +52,7 @@ public class JdbcFlagQuerier {
     private final Schema flagColumnSchema;
     private final long timestampDelay;
     private final ColumnId timeStampColumnId;
-    private final TimeZone timeZone;
+    private final ZoneId zoneId;
     private final TableDefinition tableDefinition;
     private final SchemaMapping schemaMapping;
     private PreparedStatement stmt;
@@ -70,7 +70,7 @@ public class JdbcFlagQuerier {
             ColumnId flagColumnId,
             long timestampDelay,
             ColumnId timeStampColumnId,
-            TimeZone timeZone,
+            ZoneId zoneId,
             TableDefinition tableDefinition,
             SchemaMapping schemaMapping,
             String topic,
@@ -85,7 +85,7 @@ public class JdbcFlagQuerier {
         this.flagColumnId = flagColumnId;
         this.timestampDelay = timestampDelay;
         this.timeStampColumnId = timeStampColumnId;
-        this.timeZone = timeZone;
+        this.zoneId = zoneId;
         this.tableDefinition = tableDefinition;
         this.schemaMapping = schemaMapping;
         this.topic = topic;
@@ -137,7 +137,7 @@ public class JdbcFlagQuerier {
                 tableDefinition.definitionForColumn(flagColumnId.name()));
 
         // binding timestamp column value
-        stmt.setTimestamp(2, endTimestampValue(), DateTimeUtils.getTimeZoneCalendar(timeZone));
+        stmt.setTimestamp(2, endTimestampValue(), DateTimeUtils.getZoneIdCalendar(zoneId));
 
         log.debug("Statement to Execute: {}", stmt);
         log.debug("Setting max rows per query: {}", batchMaxRows);
@@ -176,7 +176,7 @@ public class JdbcFlagQuerier {
     public Timestamp endTimestampValue() throws SQLException {
         final long currentDbTime = dialect.currentTimeOnDB(
                 stmt.getConnection(),
-                DateTimeUtils.getTimeZoneCalendar(timeZone)
+                DateTimeUtils.getZoneIdCalendar(zoneId)
         ).getTime();
         return new Timestamp(currentDbTime - timestampDelay);
     }

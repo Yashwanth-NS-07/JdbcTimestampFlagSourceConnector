@@ -289,7 +289,7 @@ public class JdbcFlagSourceTask extends SourceTask {
                         flagColumnId,
                         config.getLong(JdbcFlagSourceConnectorConfig.TIMESTAMP_DELAY_INTERVAL_MS),
                         timeStampColumnId,
-                        config.timeZone(),
+                        config.zoneId(),
                         tableDefinition,
                         schemaMapping,
                         config.getString(JdbcSourceConnectorConfig.TOPIC_PREFIX_CONFIG),
